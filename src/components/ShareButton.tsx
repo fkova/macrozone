@@ -1,4 +1,4 @@
-import { Meal } from '@/storage/meals';
+import { Meal } from '@/store/meals';
 import { colors } from '@/styles/global';
 import { Ionicons } from '@expo/vector-icons';
 import { Share, TouchableOpacity } from 'react-native';

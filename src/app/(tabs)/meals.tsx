@@ -1,24 +1,11 @@
 import MealItem from '@/components/MealItem';
-import { clearAllMeals, getMeals, Meal } from '@/storage/meals';
+import { useMealsStore } from '@/store/meals';
 import { colors, globalStyles } from '@/styles/global';
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
-import {
-  Alert,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function MealsScreen() {
-  const [meals, setMeals] = useState<Meal[]>([]);
-
-  const loadMeals = async () => {
-    const data = await getMeals();
-    setMeals(data);
-  };
+  const meals = useMealsStore((s) => s.meals);
+  const clearAllMeals = useMealsStore((s) => s.clearAllMeals);
 
   const handleClearAll = () => {
     Alert.alert('Clear All', 'Delete all meals?', [
@@ -26,19 +13,10 @@ export default function MealsScreen() {
       {
         text: 'Delete',
         style: 'destructive',
-        onPress: async () => {
-          await clearAllMeals();
-          loadMeals();
-        },
+        onPress: () => clearAllMeals(),
       },
     ]);
   };
-
-  useFocusEffect(
-    useCallback(() => {
-      loadMeals();
-    }, []),
-  );
 
   return (
     <ScrollView style={globalStyles.container}>
@@ -56,7 +34,6 @@ export default function MealsScreen() {
               protein={meal.protein}
               carbs={meal.carbs}
               fat={meal.fat}
-              onDelete={loadMeals}
             />
           ))
         )}

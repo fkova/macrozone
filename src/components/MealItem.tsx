@@ -1,4 +1,4 @@
-import { deleteMeal } from '@/storage/meals';
+import { useMealsStore } from '@/store/meals';
 import { colors } from '@/styles/global';
 import * as Haptics from 'expo-haptics';
 import { Alert, StyleSheet, Text, TouchableOpacity } from 'react-native';
@@ -10,28 +10,20 @@ type MealItemProps = {
   protein: number;
   carbs: number;
   fat: number;
-  onDelete: () => void;
 };
 
-export default function MealItem({
-  id,
-  name,
-  calories,
-  protein,
-  carbs,
-  fat,
-  onDelete,
-}: MealItemProps) {
+export default function MealItem({ id, name, calories, protein, carbs, fat }: MealItemProps) {
+  const deleteMeal = useMealsStore((s) => s.deleteMeal);
+
   const handleLongPress = () => {
     Alert.alert('Delete Meal', `Are you sure you want to delete "${name}"?`, [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete',
         style: 'destructive',
-        onPress: async () => {
-          await deleteMeal(id);
+        onPress: () => {
+          deleteMeal(id);
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-          onDelete();
         },
       },
     ]);

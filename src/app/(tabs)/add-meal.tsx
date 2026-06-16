@@ -1,4 +1,4 @@
-import { addMeal } from '@/storage/meals';
+import { useMealsStore } from '@/store/meals';
 import { colors, globalStyles } from '@/styles/global';
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 
 export default function AddMealScreen() {
+  const addMeal = useMealsStore((s) => s.addMeal);
   const [name, setName] = useState('');
   const [calories, setCalories] = useState('');
   const [protein, setProtein] = useState('');
@@ -25,7 +26,7 @@ export default function AddMealScreen() {
       return;
     }
 
-    await addMeal({
+    addMeal({
       name,
       calories: Number(calories),
       protein: Number(protein) || 0,
