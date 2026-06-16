@@ -15,37 +15,44 @@ export type Meal = {
 
 type MealsStore = {
   meals: Meal[];
-  addMeal: (meal: Omit<Meal, 'id' | 'createdAt'>) => void;
-  deleteMeal: (id: string) => void;
-  clearAllMeals: () => void;
+  actions: {
+    addMeal: (meal: Omit<Meal, 'id' | 'createdAt'>) => void;
+    deleteMeal: (id: string) => void;
+    clearAllMeals: () => void;
+  }
 };
 
-export const useMealsStore = create<MealsStore>()(
+const useMealsStore = create<MealsStore>()(
   persist(
     immer(
       (set) => ({
-      meals: [],
-      addMeal: (meal) =>
-        set((state) => {
-          state.meals.unshift({
-            ...meal,
-            id: Date.now().toString(),
-            createdAt: new Date().toISOString(),
-          });
-        }),
-      deleteMeal: (id) =>
-        set((state) => {
-          state.meals = state.meals.filter((meal) => meal.id !== id);
-        }),
-      clearAllMeals: () =>
-        set((state) => {
-          state.meals = [];
-        }),
-    })
-  ),
+        meals: [],
+        actions: {
+          addMeal: (meal) =>
+            set((state) => {
+              state.meals.unshift({
+                ...meal,
+                id: Date.now().toString(),
+                createdAt: new Date().toISOString(),
+              });
+            }),
+          deleteMeal: (id) =>
+            set((state) => {
+              state.meals = state.meals.filter((meal) => meal.id !== id);
+            }),
+          clearAllMeals: () =>
+            set((state) => {
+              state.meals = [];
+            }),
+        }
+      })
+    ),
     {
       name: 'macrozone-meals',
       storage: createJSONStorage(() => AsyncStorage),
     },
   ),
 );
+
+export const useMeals = () => useMealsStore((state) => state.meals);
+export const useMealsActions = () => useMealsStore((state) => state.actions);

@@ -1,11 +1,11 @@
 import MealItem from '@/components/MealItem';
-import { useMealsStore } from '@/store/meals';
+import { useMeals, useMealsActions } from '@/store/meals';
 import { colors, globalStyles } from '@/styles/global';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function MealsScreen() {
-  const meals = useMealsStore((s) => s.meals);
-  const clearAllMeals = useMealsStore((s) => s.clearAllMeals);
+  const meals = useMeals();
+  const { clearAllMeals } = useMealsActions();
 
   const handleClearAll = () => {
     Alert.alert('Clear All', 'Delete all meals?', [

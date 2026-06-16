@@ -4,12 +4,12 @@ import MacroGrid from '@/components/MacroGrid';
 import RecentMeals from '@/components/RecentMeals';
 import ReminderToggle from '@/components/ReminderToggle';
 import ShareButton from '@/components/ShareButton';
-import { useMealsStore } from '@/store/meals';
+import { useMeals } from '@/store/meals';
 import { globalStyles } from '@/styles/global';
 import { Platform, ScrollView, Text, View } from 'react-native';
 
 export default function HomeScreen() {
-  const meals = useMealsStore((s) => s.meals);
+  const meals = useMeals();
 
   return (
     <ScrollView style={globalStyles.container}>

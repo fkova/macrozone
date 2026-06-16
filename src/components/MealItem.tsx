@@ -1,4 +1,4 @@
-import { useMealsStore } from '@/store/meals';
+import { useMealsActions } from '@/store/meals';
 import { colors } from '@/styles/global';
 import * as Haptics from 'expo-haptics';
 import { Alert, StyleSheet, Text, TouchableOpacity } from 'react-native';
@@ -13,7 +13,7 @@ type MealItemProps = {
 };
 
 export default function MealItem({ id, name, calories, protein, carbs, fat }: MealItemProps) {
-  const deleteMeal = useMealsStore((s) => s.deleteMeal);
+  const { deleteMeal } = useMealsActions();
 
   const handleLongPress = () => {
     Alert.alert('Delete Meal', `Are you sure you want to delete "${name}"?`, [

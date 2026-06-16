@@ -1,4 +1,4 @@
-import { useGoalsStore } from '@/store/profile';
+import { useGoals, useProfileActions } from '@/store/profile';
 import { colors } from '@/styles/global';
 import {
   KeyboardAvoidingView,
@@ -11,8 +11,8 @@ import {
 } from 'react-native';
 
 export default function ProfileScreen() {
-  const goals = useGoalsStore((s) => s.goals);
-  const setGoal = useGoalsStore((s) => s.setGoal);
+  const goals = useGoals();
+  const { setGoal } = useProfileActions();
 
   return (
     <KeyboardAvoidingView

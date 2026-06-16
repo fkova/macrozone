@@ -1,5 +1,5 @@
 import { Meal } from '@/store/meals';
-import { useGoalsStore } from '@/store/profile';
+import { useGoals } from '@/store/profile';
 import { StyleSheet, View } from 'react-native';
 import MacroCard from './MacroCard';
 
@@ -8,7 +8,7 @@ type MacroGridProps = {
 };
 
 export default function MacroGrid({ meals }: MacroGridProps) {
-  const goals = useGoalsStore((s) => s.goals);
+  const goals = useGoals();
 
   const totals = meals.reduce(
     (acc, meal) => ({

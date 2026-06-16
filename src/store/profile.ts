@@ -9,19 +9,24 @@ export type Goals = {
 
 type ProfileStore = {
   goals: Goals;
-  setGoal: (key: keyof Goals, value: string) => void;
+  actions: {
+    setGoal: (key: keyof Goals, value: string) => void;
+  }
 };
 
-export const useGoalsStore = create<ProfileStore>()(
+const useProfileStore = create<ProfileStore>()(
   persist(
     immer((set) => ({
       goals: {
         calories: '2000',
       },
-      setGoal: (key, value) =>
-        set((state) => {
-          state.goals[key] = value;
-        }),
+      actions: {
+        setGoal: (key, value) =>
+          set((state) => {
+            state.goals[key] = value;
+          }),
+      }
+
     }))
     ,
     {
@@ -30,3 +35,6 @@ export const useGoalsStore = create<ProfileStore>()(
     },
   ),
 );
+
+export const useGoals = () => useProfileStore((state) => state.goals);
+export const useProfileActions = () => useProfileStore((state) => state.actions);
