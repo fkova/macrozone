@@ -23,8 +23,8 @@ type MealsStore = {
 };
 
 const useMealsStore = create<MealsStore>()(
-  persist(
-    immer(
+  immer(
+    persist(
       (set) => ({
         meals: [],
         actions: {
@@ -45,12 +45,15 @@ const useMealsStore = create<MealsStore>()(
               state.meals = [];
             }),
         }
-      })
+      }),
+      {
+        name: 'macrozone-meals',
+        version: 1,
+        storage: createJSONStorage(() => AsyncStorage),
+        partialize: (state) => ({ meals: state.meals }),
+        migrate: () => ({ meals: [] }),
+      },
     ),
-    {
-      name: 'macrozone-meals',
-      storage: createJSONStorage(() => AsyncStorage),
-    },
   ),
 );
 
