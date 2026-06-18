@@ -2,11 +2,10 @@ import CopyButton from '@/components/CopyButton';
 import HomeHeader from '@/components/HomeHeader';
 import MacroGrid from '@/components/MacroGrid';
 import RecentMeals from '@/components/RecentMeals';
-import ReminderToggle from '@/components/ReminderToggle';
 import ShareButton from '@/components/ShareButton';
 import { useMeals } from '@/store/meals';
 import { globalStyles } from '@/styles/global';
-import { Platform, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 
 export default function HomeScreen() {
   const meals = useMeals();
