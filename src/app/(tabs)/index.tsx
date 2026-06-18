@@ -20,7 +20,6 @@ export default function HomeScreen() {
       <HomeHeader />
       <MacroGrid meals={meals} />
       <CopyButton meals={meals} />
-      {Platform.OS !== 'android' && <ReminderToggle />}
       <RecentMeals meals={meals} />
     </ScrollView>
   );

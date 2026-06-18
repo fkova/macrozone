@@ -1,3 +1,4 @@
+import ReminderToggle from '@/components/ReminderToggle';
 import { useGoals, useProfileActions } from '@/store/profile';
 import { colors } from '@/styles/global';
 import {
@@ -40,6 +41,7 @@ export default function ProfileScreen() {
             <Text style={styles.unit}>kcal</Text>
           </View>
         </View>
+        {Platform.OS !== 'android' && <ReminderToggle />}
       </ScrollView>
     </KeyboardAvoidingView>
   );
